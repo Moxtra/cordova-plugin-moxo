@@ -2,7 +2,7 @@
 //  MXDelegateMapper.m
 //  HelloCordova
 //
-//  Created by John on 2020/4/13.
+//  Created by  on 2020/4/13.
 //
 
 #import "MXDelegateMapper.h"

@@ -2,7 +2,7 @@
 //  MXDelegateMapper.h
 //  HelloCordova
 //
-//  Created by John on 2020/4/13.
+//  Created by Moxo Inc. on 2020/4/13.
 //
 
 #import <Foundation/Foundation.h>
