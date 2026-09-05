@@ -18,15 +18,17 @@ Moxo is an AI workflow automation platform for business operations.
 Below sdk or tools are required before start to use cordova-plugin-moxo
 
 * Node.js v22+
-* Cordova v10.0.0+
+* Cordova v13.0.0+
 
 ### Android
 
 * Android Studio
-* Android SDK v24+
+* cordova-android v15.0.0+ (AGP 8.10.1 / Gradle 8.14.2)
+* compileSdk 36, minSdk 24
 
 ### iOS
 
+* cordova-ios v8.0.0+
 * Xcode v26+
 * Swift 5.0
 * Cocoapod v1.16.2+

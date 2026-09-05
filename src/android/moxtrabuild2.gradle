@@ -1,14 +1,16 @@
 android {
-    packagingOptions {
-        exclude 'META-INF/maven/com.belerweb/pinyin4j/pom.properties'
-        exclude 'META-INF/maven/com.belerweb/pinyin4j/pom.xml'
-    } 
+    packaging {
+        resources {
+            excludes += ['META-INF/maven/com.belerweb/pinyin4j/pom.properties',
+                         'META-INF/maven/com.belerweb/pinyin4j/pom.xml']
+        }
+    }
 }
 
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     implementation ('org.apache.commons:commons-lang3:3.6')
-    implementation ('com.moxtra:mep-sdk:10.12.1') {
+    implementation ('com.moxtra:mep-sdk:10.12.1.1') {
         changing = true
     }
 }

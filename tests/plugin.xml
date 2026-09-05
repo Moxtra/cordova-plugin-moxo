@@ -17,7 +17,7 @@
  -->
 
 <plugin id="cordova-plugin-moxo-tests"
-    version="6.16.0">
+    version="10.12.2">
     <name>Cordova Plugin Moxo Tests</name>
     <license>Apache 2.0</license>
     <js-module src="tests.js" name="tests">

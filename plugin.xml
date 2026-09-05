@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plugin xmlns="http://www.phonegap.com/ns/plugins/1.0"
         id="cordova-plugin-moxo"
-        version="10.12.1">
+        version="10.12.2">
     <name>Moxtra</name>
     <description>Moxo Integration</description>
     <license>MIT</license>
@@ -10,9 +10,9 @@
     <repo>https://github.com/Moxtra/cordova-plugin-moxo</repo>
 
     <engines>
-        <engine name="cordova" version=">=11.0.0" />
-        <engine name="cordova-android" version=">=12.0.0" />
-        <engine name="cordova-ios" version=">=6.2.0" />
+        <engine name="cordova" version=">=13.0.0" />
+        <engine name="cordova-android" version=">=15.0.0" />
+        <engine name="cordova-ios" version=">=8.0.0" />
     </engines>
 
     <js-module src="www/moxtra.js" name="Moxtra">
@@ -27,9 +27,7 @@
     <!-- android -->
     <platform name="android">
         <preference name="TASK_AFFINITY" default=".mep" />
-        <hook type="after_plugin_install" src="scripts/android/after_plugin_install.js" />
         <hook type="before_plugin_uninstall" src="scripts/android/before_plugin_uninstall.js" />
-        <hook type="before_compile" src="scripts/android/before_compile.js" />
 
         <config-file target="res/xml/config.xml" parent="/*">
             <feature name="Moxtra">
@@ -207,7 +205,7 @@
             </array>
         </config-file>
 
-        <!-- MOXTRA -->
+        <!-- MOXO -->
         <podspec>
             <pods use-frameworks="false">
                 <pod name="MEPSDKDylib" podspec="https://raw.githubusercontent.com/Moxtra/moxo-ios-mepsdk/10.12.1/MEPSDKDylib.podspec" />

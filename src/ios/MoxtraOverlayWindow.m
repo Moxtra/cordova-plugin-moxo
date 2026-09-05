@@ -1,8 +1,6 @@
 
 #import "MoxtraOverlayWindow.h"
 
-
-
 @implementation UIViewController(MHOverlayWindow)
 
 - (BOOL)isFloating;
@@ -263,25 +261,6 @@
     
     return YES;
 }
-
-/*
-- (void)drawRect:(CGRect)rect 
-{
-	CGContextRef context = UIGraphicsGetCurrentContext();
-
-	const CGFloat components[8] = { 0.0f, 0.0f, 0.0f, 0.2f, 0.0f, 0.0f, 0.0f, 0.55f };
-	const CGFloat locations[2] = { 0.0f, 1.0f };
-
-	CGColorSpaceRef space = CGColorSpaceCreateDeviceRGB();
-	CGGradientRef gradient = CGGradientCreateWithColorComponents(space, components, locations, 2);
-	CGColorSpaceRelease(space);
-
-	CGPoint center = CGPointMake(self.bounds.size.width/2.0f, self.bounds.size.height/2.0f);
-	float radius = MIN(self.bounds.size.width, self.bounds.size.height);
-	CGContextDrawRadialGradient(context, gradient, center, 0, center, radius, kCGGradientDrawsAfterEndLocation);
-	CGGradientRelease(gradient);
-}
-*/
 
 @end
 

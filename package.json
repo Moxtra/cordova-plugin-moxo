@@ -1,6 +1,6 @@
 {
   "name": "@moxtradeveloper/cordova-plugin-moxo",
-  "version": "10.12.1",
+  "version": "10.12.2",
   "description": "Plugin for adding Moxo services to Cordova/PhoneGap Apps.",
   "cordova": {
     "id": "@moxtradeveloper/cordova-plugin-moxo",
@@ -25,14 +25,26 @@
     "cordova-android",
     "cordova-ios"
   ],
-  "engines": [
-    {
-      "name": "cordova",
-      "version": ">=11.0.0"
-    }
-  ],
+  "engines": {
+    "cordova": ">=13.0.0",
+    "cordova-android": ">=15.0.0",
+    "cordova-ios": ">=8.0.0"
+  },
   "author": "Moxo Inc.",
   "license": "MIT",
+  "files": [
+    "src/",
+    "scripts/",
+    "www/",
+    "tests/",
+    "plugin.xml",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Moxtra/cordova-plugin-moxo.git"
+  },
   "bugs": {
     "url": "https://github.com/Moxtra/cordova-plugin-moxo/issues"
   },
