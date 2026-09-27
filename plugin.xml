@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plugin xmlns="http://www.phonegap.com/ns/plugins/1.0"
         id="cordova-plugin-moxo"
-        version="10.12.3">
+        version="10.13.0">
     <name>Moxtra</name>
     <description>Moxo Integration</description>
     <license>MIT</license>
@@ -208,7 +208,7 @@
         <!-- MOXO -->
         <podspec>
             <pods use-frameworks="false">
-                <pod name="MEPSDKDylib" podspec="https://raw.githubusercontent.com/Moxtra/moxo-ios-mepsdk/10.12.3/MEPSDKDylib.podspec" />
+                <pod name="MEPSDKDylib" podspec="https://raw.githubusercontent.com/Moxtra/moxo-ios-mepsdk/10.13.0/MEPSDKDylib.podspec" />
             </pods>
         </podspec>
 
