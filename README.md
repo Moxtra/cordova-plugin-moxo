@@ -1,3 +1,5 @@
+Moxo is an AI workflow automation platform for business operations.
+
 # 🚀 Moxo Cordova Plugin (`@moxtradeveloper/cordova-plugin-moxo`)
 
 [![Apache Cordova](https://img.shields.io/badge/Apache%20Cordova-%3E%3D13.0.0-E8E8E8.svg?style=flat-square&logo=apachecordova)](https://cordova.apache.org)
