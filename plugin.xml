@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plugin xmlns="http://www.phonegap.com/ns/plugins/1.0"
         id="cordova-plugin-moxo"
-        version="10.13.0">
+        version="10.14.1">
     <name>Moxtra</name>
     <description>Moxo Integration</description>
     <license>MIT</license>
@@ -11,7 +11,7 @@
 
     <engines>
         <engine name="cordova" version=">=13.0.0" />
-        <engine name="cordova-android" version=">=15.0.0" />
+        <engine name="cordova-android" version=">=15.1.0" />
         <engine name="cordova-ios" version=">=8.0.0" />
     </engines>
 
@@ -21,8 +21,6 @@
     <js-module src="www/helper.js" name="Helper">
         <runs />
     </js-module>
-
-    <dependency id="cordova-plugin-add-swift-support" version="2.0.2" />
 
     <!-- android -->
     <platform name="android">
@@ -208,7 +206,7 @@
         <!-- MOXO -->
         <podspec>
             <pods use-frameworks="false">
-                <pod name="MEPSDKDylib" podspec="https://raw.githubusercontent.com/Moxtra/moxo-ios-mepsdk/10.13.0/MEPSDKDylib.podspec" />
+                <pod name="MEPSDKDylib" podspec="https://raw.githubusercontent.com/Moxtra/moxo-ios-mepsdk/10.14.1/MEPSDKDylib.podspec" />
             </pods>
         </podspec>
 

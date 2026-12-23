@@ -10,6 +10,8 @@
  * until dismissed.
  */
 
+#import <UIKit/UIKit.h>
+
 @interface UIViewController(MHOverlayWindow)
 
 - (BOOL)isFloating;

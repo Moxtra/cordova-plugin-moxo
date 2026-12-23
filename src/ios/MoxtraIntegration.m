@@ -196,6 +196,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self setupDomain:command];
         });
+        return;
     }
     
     [MEPClient sharedInstance].delegate = self;
@@ -227,6 +228,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self linkWithAccessToken:command];
         });
+        return;
     }
     
     [MEPClient sharedInstance].delegate = self;
@@ -257,6 +259,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self showMEPWindow:command];
         });
+        return;
     }
     
     [MEPClient sharedInstance].delegate = self;
@@ -278,6 +281,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self showMEPWindowLite:command];
         });
+        return;
     }
     
     [MEPClient sharedInstance].delegate = self;
@@ -297,6 +301,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self hideMEPWindow:command];
         });
+        return;
     }
     
     [MEPClient sharedInstance].delegate = self;
@@ -316,6 +321,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self destroyMEPWindow:command];
         });
+        return;
     }
     
     [MEPClient sharedInstance].delegate = self;
@@ -342,6 +348,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self showMEPWindowInDiv:command];
         });
+        return;
     }
     
     [MEPClient sharedInstance].delegate = self;
@@ -400,6 +407,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self showClientDashboardInDiv:command];
         });
+        return;
     }
     
     [MEPClient sharedInstance].delegate = self;
@@ -479,6 +487,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self showLiveChatInDiv:command];
         });
+        return;
     }
     
     [MEPClient sharedInstance].delegate = self;
@@ -555,8 +564,9 @@ const NSMutableDictionary *delegateMap;
     if (![NSThread isMainThread])
     {
         dispatch_async(dispatch_get_main_queue(), ^{
-            [self showLiveChatInDiv:command];
+            [self showServiceRequestInDiv:command];
         });
+        return;
     }
     
     [MEPClient sharedInstance].delegate = self;
@@ -630,6 +640,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self openChat:command];
         });
+        return;
     }
     
     [MEPClient sharedInstance].delegate = self;
@@ -664,6 +675,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self openLiveChat:command];
         });
+        return;
     }
     
     [MEPClient sharedInstance].delegate = self;
@@ -700,6 +712,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self openServiceRequest:command];
         });
+        return;
     }
     
     [MEPClient sharedInstance].delegate = self;
@@ -723,6 +736,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self openInboxWorkspace:command];
         });
+        return;
     }
     
     [MEPClient sharedInstance].delegate = self;
@@ -747,6 +761,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self joinMeet:command];
         });
+        return;
     }
     
     NSString *meetId = [command.arguments objectAtIndex:0];
@@ -771,6 +786,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self joinMeetAnonymously:command];
         });
+        return;
     }
     
     NSString *meetId = [command.arguments objectAtIndex:0];
@@ -819,6 +835,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self startMeet:command];
         });
+        return;
     }
     NSString *topic = [command.arguments objectAtIndex:0];
     NSArray *unique_ids = [command.arguments objectAtIndex:1];
@@ -860,6 +877,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self getUnreadMessageCount:command];
         });
+        return;
     }
     if (![MEPClient sharedInstance].isLinked) {
         CDVPluginResult *pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_ERROR messageAsDictionary:[self universalErrorFromMEP:[NSError errorWithDomain:MEPSDKErrorDomain code:3 userInfo:Nil]]];
@@ -877,6 +895,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self getUnreadMessageCountWithOption:command];
         });
+        return;
     }
     if (![MEPClient sharedInstance].isLinked) {
         CDVPluginResult *pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_ERROR messageAsDictionary:[self universalErrorFromMEP:[NSError errorWithDomain:MEPSDKErrorDomain code:3 userInfo:Nil]]];
@@ -918,6 +937,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self getLastActiveTimestamp:command];
         });
+        return;
     }
     if (![MEPClient sharedInstance].isLinked) {
         CDVPluginResult *pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_ERROR messageAsDictionary:[self universalErrorFromMEP:[NSError errorWithDomain:MEPSDKErrorDomain code:3 userInfo:Nil]]];
@@ -935,8 +955,9 @@ const NSMutableDictionary *delegateMap;
     if (![NSThread isMainThread])
     {
         dispatch_async(dispatch_get_main_queue(), ^{
-            [self startMeet:command];
+            [self scheduleMeet:command];
         });
+        return;
     }
     NSString *topic = [command.arguments objectAtIndex:0];
     NSArray *unique_ids = [command.arguments objectAtIndex:1];
@@ -979,6 +1000,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self registerNotification:command];
         });
+        return;
     }
     
     [MEPClient sharedInstance].delegate = self;
@@ -999,6 +1021,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self isMEPNotification:command];
         });
+        return;
     }
     
     [MEPClient sharedInstance].delegate = self;
@@ -1031,6 +1054,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self parseRemoteNotification:command];
         });
+        return;
     }
     
     [MEPClient sharedInstance].delegate = self;
@@ -1063,6 +1087,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self isLinked:command];
         });
+        return;
     }
     
     [MEPClient sharedInstance].delegate = self;
@@ -1087,6 +1112,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self unlink:command];
         });
+        return;
     }
     
     [MEPClient sharedInstance].delegate = self;
@@ -1100,6 +1126,7 @@ const NSMutableDictionary *delegateMap;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self setFeatureConfig:command];
         });
+        return;
     }
     if ([command.arguments objectAtIndex:0] && [[command.arguments objectAtIndex:0] isKindOfClass:[NSDictionary class]]) {
         NSDictionary *configs = [command.arguments objectAtIndex:0];

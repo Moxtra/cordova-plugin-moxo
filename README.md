@@ -3,8 +3,8 @@ Moxo is an AI workflow automation platform for business operations.
 # 🚀 Moxo Cordova Plugin (`@moxtradeveloper/cordova-plugin-moxo`)
 
 [![Apache Cordova](https://img.shields.io/badge/Apache%20Cordova-%3E%3D13.0.0-E8E8E8.svg?style=flat-square&logo=apachecordova)](https://cordova.apache.org)
-[![Android](https://img.shields.io/badge/cordova--android-%3E%3D15.0.0%20%7C%20SDK%2010.13.0-3DDC84.svg?style=flat-square&logo=android)](https://developer.android.com)
-[![iOS](https://img.shields.io/badge/cordova--ios-%3E%3D8.0.0%20%7C%20MEPSDK%2010.13.0-000000.svg?style=flat-square&logo=apple)](https://developer.apple.com/ios)
+[![Android](https://img.shields.io/badge/cordova--android-%3E%3D15.1.0%20%7C%20SDK%2010.14.1-3DDC84.svg?style=flat-square&logo=android)](https://developer.android.com)
+[![iOS](https://img.shields.io/badge/cordova--ios-%3E%3D8.0.0%20%7C%20MEPSDK%2010.14.1-000000.svg?style=flat-square&logo=apple)](https://developer.apple.com/ios)
 [![NPM](https://img.shields.io/badge/npm-%40moxtradeveloper%2Fcordova--plugin--moxo-CB3837.svg?style=flat-square&logo=npm)](https://www.npmjs.com/package/@moxtradeveloper/cordova-plugin-moxo)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](./LICENSE)
 
@@ -61,8 +61,8 @@ cordova-plugin-moxo/
 | :--- | :--- | :--- |
 | 📄 [plugin.xml](./plugin.xml) | **Cordova Manifest** | Declares plugin identifiers, Cordova engine constraints, iOS frameworks/pods, and Android activities. |
 | 📁 [www](./www) | **JavaScript Bridge** | Exports the global `window.Moxtra` JavaScript interface and DOM styling utilities. |
-| 📁 [src/android](./src/android) | **Android Native Bridge** | `MoxtraPlugin.java` handling Cordova `exec` actions, layouts, and Gradle configurations linking `com.moxtra:mep-sdk:10.13.0`. |
-| 📁 [src/ios](./src/ios) | **iOS Native Bridge** | `MoxtraIntegration.m` handling Cordova commands, overlay windows, and linking `MEPSDKDylib` (10.13.0). |
+| 📁 [src/android](./src/android) | **Android Native Bridge** | `MoxtraPlugin.java` handling Cordova `exec` actions, layouts, and Gradle configurations linking `com.moxtra:mep-sdk:10.14.1`. |
+| 📁 [src/ios](./src/ios) | **iOS Native Bridge** | `MoxtraIntegration.m` handling Cordova commands, overlay windows, and linking `MEPSDKDylib` (10.14.1). |
 | 📁 [scripts](./scripts) | **Build & Install Hooks** | Lifecycle hooks executed during `plugin install` / `plugin uninstall`. |
 | 📁 [tests](./tests) | **Test Suite** | Jasmine test suite validating plugin loading, domain setup, authentication, and chat APIs. |
 | 📁 [docs](./docs) | **API Reference** | Generated HTML API documentation for all JavaScript methods. |
@@ -76,8 +76,9 @@ Ensure your local development environment meets the following requirements:
 * **Node.js:** Node.js **v20+** or **v22+** (LTS recommended).
 * **Cordova CLI:** Version **13.0.0+** (`npm install -g cordova`).
 * **Android Environment:**
-  * `cordova-android` **>= 15.0.0** (Android Gradle Plugin 8.10.1 / Gradle 8.14.2).
-  * Android Studio with Android SDK API 34+ (compileSdk 36, minSdk 24).
+  * `cordova-android` **>= 15.1.0** (15.0.0 does not build with Gradle 9).
+  * Android Gradle Plugin **9.1.0+** with Gradle **9.3.1+**. These are newer than the `cordova-android` defaults, so set them in `config.xml` (see [Android Configuration](#android-configuration)).
+  * Android Studio with Android SDK Platform 37 (compileSdk 37, minSdk 24).
   * Java Development Kit (JDK) 17.
 * **iOS Environment:**
   * `cordova-ios` **>= 8.0.0**.
@@ -108,6 +109,16 @@ cordova plugin add https://github.com/Moxtra/cordova-plugin-moxo.git
 
 #### Android Configuration
 The plugin registers all necessary Android activities and permissions in `plugin.xml`. 
+* **Build Settings (required):** The Moxo SDK needs newer build settings than the `cordova-android` defaults. Add these to your app's `config.xml`:
+  ```xml
+  <platform name="android">
+      <preference name="android-compileSdkVersion" value="37" />
+      <preference name="AndroidGradlePluginVersion" value="9.1.1" />
+      <preference name="GradleVersion" value="9.3.1" />
+      <preference name="AndroidJavaSourceCompatibility" value="17" />
+      <preference name="AndroidJavaTargetCompatibility" value="17" />
+  </platform>
+  ```
 * **Task Affinity:** You can customize task affinity by specifying the preference in your app's `config.xml`:
   ```xml
   <preference name="TASK_AFFINITY" value=".mep" />
@@ -118,6 +129,13 @@ The plugin registers all necessary Android activities and permissions in `plugin
   ```
 
 #### iOS Configuration
+* **Deployment Target (required):** The Moxo SDK needs iOS 15.0, but `cordova-ios` defaults to 13.0. Add this to your app's `config.xml` before adding the plugin:
+  ```xml
+  <platform name="ios">
+      <preference name="deployment-target" value="15.0" />
+  </platform>
+  ```
+
 The plugin pulls `MEPSDKDylib` via CocoaPods and configures necessary `Info.plist` usage descriptions (Camera, Microphone, Photo Library, Calendar, Contacts, Bluetooth, and VoIP background modes). When preparing iOS:
 ```bash
 cordova platform add ios
@@ -488,5 +506,5 @@ npm publish --access public
 ## 🌿 8. Versioning & Git Strategy
 
 * **Main Branch:** `main` — Canonical source of truth for the Cordova Moxo plugin.
-* **Release Versions:** Aligns with Moxo SDK releases (`10.13.0`).
+* **Release Versions:** Aligns with Moxo SDK releases (`10.14.1`).
 * **Repository URL:** `https://github.com/Moxtra/cordova-plugin-moxo.git`
